@@ -34,7 +34,8 @@ it('does cache the result', function () {
 
     expect($cache)
         ->hits->toBe(2)
-        ->misses->toBe(2);
+        ->misses->toBe(2)
+        ->hasCalls->toBe(0);
 });
 
 class FakeCache implements CacheInterface
@@ -44,6 +45,8 @@ class FakeCache implements CacheInterface
     public int $hits = 0;
 
     public int $misses = 0;
+
+    public int $hasCalls = 0;
 
     public function get(string $key, mixed $default = null): mixed
     {
@@ -96,6 +99,8 @@ class FakeCache implements CacheInterface
 
     public function has(string $key): bool
     {
+        $this->hasCalls++;
+
         $found = array_key_exists($key, $this->cache);
 
         if (! $found) {

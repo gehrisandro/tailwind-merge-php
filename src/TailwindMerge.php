@@ -94,12 +94,10 @@ class TailwindMerge implements TailwindMergeContract
 
         $key = hash('xxh3', 'tailwind-merge-' . $input);
 
-        if ($this->cache->has($key)) {
-            $cachedValue = $this->cache->get($key);
+        $cachedValue = $this->cache->get($key);
 
-            if (is_string($cachedValue)) {
-                return $cachedValue;
-            }
+        if (is_string($cachedValue)) {
+            return $cachedValue;
         }
 
         $mergedClasses = $callback($input);
